@@ -294,8 +294,9 @@ def _encode_list(arr: list, indent_level: int, indent_str: str, delimiter: str,
     child_indent = indent + indent_str
     for item in arr:
         if isinstance(item, dict) and item:
-            # Encode the dict's items, indented one level deeper
-            item_str = _encode_dict(item, indent_level + 1, indent_str, delimiter)
+            # Encode the dict's items two levels deeper, so fields after the
+            # first line up under it (one level past the hyphen)
+            item_str = _encode_dict(item, indent_level + 2, indent_str, delimiter)
             item_lines = item_str.split('\n')
             
             # First line of dict goes next to the hyphen
